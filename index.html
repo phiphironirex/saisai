@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy valentines saisai</title>
+<style>
+/* ------------------- Body & Background ------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Patrick Hand', cursive;
+    background: radial-gradient(ellipse at bottom, #050505 0%, #0a0a1a 100%);
+    text-transform: lowercase;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+/* Background stars */
+.starry-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+}
+.starry-bg div {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkleBg 2s infinite alternate;
+}
+@keyframes twinkleBg {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* ------------------- Title ------------------- */
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2.2em;
+    color: #a2d5f2;
+    text-shadow: 2px 2px 10px #000;
+}
+.subtitle {
+    text-align: center;
+    font-size: 1em;
+    color: #a2d5f2;
+    margin-top: 5px;
+    text-shadow: 1px 1px 5px #000;
+}
+
+/* ------------------- Mason Jar ------------------- */
+.jar-container {
+    position: relative;
+    width: 250px;
+    height: 400px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.05);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 30px 30px 20px 20px;
+    overflow: hidden;
+    animation: jarGlow 3s ease-in-out infinite alternate;
+}
+.jar-lid {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(to bottom, #ccc 0%, #888 100%);
+    border-radius: 20px 20px 0 0;
+    border: 2px solid #aaa;
+}
+@keyframes jarGlow {
+    0% { box-shadow: 0 0 20px rgba(162,213,242,0.2); }
+    50% { box-shadow: 0 0 35px rgba(162,213,242,0.35); }
+    100% { box-shadow: 0 0 20px rgba(162,213,242,0.2); }
+}
+
+/* ------------------- Stars ------------------- */
+.star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #fff9c0; /* slightly more yellow */
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 
+        50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+    );
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255,249,192,0.4);
+    animation: float 6s ease-in-out infinite, rotate 20s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(8px); }
+    100% { transform: translateY(0) translateX(0); }
+}
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ------------------- Pop-up ------------------- */
+#popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #3944bc; /* solid baby blue */
+    padding: 15px 25px;
+    border-radius: 20px;
+    display: none;
+    max-width: 80%;
+    text-align: center;
+    font-size: 1.1em;
+    color: #fff; /* text remains white */
+    font-family: 'Patrick Hand', cursive;
+    box-shadow: 0 0 20px rgba(162,213,242,0.5); /* soft glow */
+    z-index: 1000;
+    cursor: pointer; /* indicates you can click to dismiss */
+}
+
+
+/* ------------------- Revealed list ------------------- */
+#revealed {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    max-height: 70%;
+    width: 250px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 10px;
+}
+#revealed h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #a2d5f2;
+    text-shadow: 1px 1px 5px #000;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.2em;
+}
+#revealed ul {
+    list-style: none;
+    padding-left: 0;
+}
+#revealed li {
+    margin: 5px 0;
+    padding: 5px 10px;
+    background: #3944bc; /* same baby blue as popup */
+    border-radius: 5px;
+    color: #fff; /* text remains white */
+    font-family: 'Patrick Hand', cursive;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 2px #000; /* gentle shadow for readability */
+}
+
+}
+
+/* ------------------- Reset ------------------- */
+#resetBtn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #3399ff;
+    color: white;
+    transition: background 0.3s;
+    box-shadow: 0 0 10px #3399ff;
+    text-transform: lowercase;
+}
+#resetBtn:hover {
+    background: #66b3ff;
+}
+
+/* ------------------- Sparkles ------------------- */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff9c0;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkleAnim 0.8s ease-out forwards;
+}
+@keyframes sparkleAnim {
+    0% { opacity: 1; transform: scale(1) translate(0,0);}
+    100% { opacity: 0; transform: scale(2) translate(var(--dx), var(--dy));}
+}
+
+/* ------------------- Confetti ------------------- */
+.confetti {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: confettiFall 1s forwards;
+    border-radius: 2px;
+}
+@keyframes confettiFall {
+    0% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), 150px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>happy valentines saisai</h1>
+<div class="subtitle">(i could fit a million more stars in this jar but nasa might get suspicious)</div>
+
+<div class="starry-bg" id="starry-bg"></div>
+
+<div class="jar-container" id="jar">
+    <div class="jar-lid"></div>
+</div>
+
+<div id="popup"></div>
+
+<div id="revealed">
+    <h2 id="listTitle">stars found 0/132</h2>
+    <ul id="revealedList"></ul>
+</div>
+
+<button id="resetBtn">reset jar</button>
+
+<script>
+// ------------------- Messages -------------------
+// full 132 messages included
+const messages = [
+"you’re a delishus borgor",
+"i love learning new things about you keep them coming",
+"your accent is nice in my ears",
+"thank you for laughing at my bad jokes",
+"you have the ability to make me feel so comfortable, i like that we can be ourselves around each other",
+"you’re mine mwahahahaha",
+"the way you tell stories is so good i love it",
+"we gonna grow old and wrinkly together",
+"your handwriting is pretty like you",
+"i’m your biggest fan",
+"i love being weird together",
+"i love the way you love music",
+"you feel like home",
+"i love you mr sassypants",
+"i love hearing about your day",
+"i love india",
+"i’ll choose you every day",
+"i want to take care of you and your heart the best i can, i’ll always try to",
+"you make me nervous and give me butterflies still :3",
+"you inspire me to be better person",
+"i can’t imagine life without you",
+"i’m so grateful you exist saisai, keep doing that please",
+"i’m so lucky that i get to love someone as precious and as special as you everyday",
+"thank you for loving me and choosing me, through even the toughest of times",
+"you’re so forgiving, i admire that so much",
+"it’s so cute when you get all shy",
+"you’re so handsomebobandsome",
+"it means so much to me that you care about my happiness and success, you’re such a sweetiepie. thank you for having my back",
+"thank you for showing me the what truly loving someone is",
+"i’m eternally grateful that you never give up on us, on me",
+"never give up on yourself saisai, you’re worthy and deserve all the good things",
+"you have my undying love and support forever :3",
+"i’ll always believe in you, no matter what",
+"i can not resist you come over",
+"thank you for being my family",
+"thank you for making me feel like i belong",
+"you remind me that good people exist (because you exist)",
+"you have no idea how much i admire and look up to you, you really inspire me",
+"you’re literally the coolest person",
+"you’re so unbelievably patient",
+"i appreciate all the time you make for me",
+"i adore every part of your being",
+"you’re a lil nerd, and i love that about you",
+"thank you for always giving me the tea hehe",
+"what’s not to love about you genuinely. no counter arguments will be taken at any time thank you",
+"when i’m with you everything feels right",
+"you’re capable of so many amazing things. i know you’re going to succeed and reach your goals. it’s just the kind of person you are",
+"i love eeping with you",
+"i want to be a crumb in your beard",
+"your hair so fluffy beautiful hair bbgorl",
+"i don’t think you realise how amazing of a person you are. not just to me but in general. in life, to the people around you, in the things you do",
+"you’re so special to me saisai (in both ways)",
+"i love it when we say and think things at the same time interlinked connected soulmates",
+"thank you for being so gentle to me. for allowing us to grow and learn together",
+"i can’t wait to spend the rest of our lives together",
+"you’re so good at making decisions (not just the ones i force you to)",
+"we are a team always",
+"it’s so cute when you talk about cars and tech and anything you’re interested in",
+"you make me feel safe",
+"you’re the first person i want to tell anything and everything to",
+"you’re so much fun to be around",
+"you’ll always be my favourite person",
+"i’m thankful that you’re such an honest and trustworthy person",
+"it’s cute how you stick your tongue out when you’re thinking and talking",
+"i truly adore you",
+"i love and appreciate how you never give up on us, your unconditional love, how you stay no matter how hard it gets",
+"i’m so proud of you, how you handle all these changes in your life, how hard you work",
+"there’s no way to measure how much i love you",
+"i love your belleh beautiful belleh gimmie",
+"you’re able to be so articulate, i admire that",
+"you’re a good person saisai. i love your morals, values and political stances",
+"you’re my dudu",
+"mwah mwah mwah mwah mwah",
+"you’re singing is cute hehe",
+"i love how passionate you get when you’re telling stories",
+"you’re so charming",
+"i admire your strength and resilience, you really are so strong",
+"i’ll always do my best to try and understand you",
+"i appreciate how you always try to understand me",
+"your energy and presence brings me so much joy, you’re the best to be around",
+"you’re my angel",
+"you’re my best friend always",
+"you’re the sweetest boy, the way you help out your family and friends is so lovely",
+"i’m so proud of everything you are and everything you do",
+"i’ll always be here to support you and cheer you on, no matter what",
+"thank you for making me feel so loved",
+"i love being haters together mwhahaha",
+"i love how silly we are together",
+"im the luckiest girl in the universe, to have you",
+"i adore you personality",
+"you brighten my life so much",
+"you’re sososo strong my strong boy",
+"my heart explodes everytime i see your gorgeous face",
+"you have the best sense of humor",
+"i love how naturally confident you are",
+"i really admire how hard you work for your future",
+"i love and admire how effortlessly it is for you, to make seemingly complicated things, easy to understand. it’s honestly such a cool gift to be able to explain things the way you do",
+"you’re super duper intelligent and so knowledgeable it’s really hot and cool hehe",
+"being with you has taught me so much about myself, thank you my love",
+"car nerd (so cute)",
+"i could listen to you talk about your interests forever, it makes me smile when you get excited about them",
+"i love mr snoring head soda addict",
+"you have such a beautiful soul",
+"i love the sound of your voice makes me go brrrr",
+"i love the way your brain works",
+"you have a really pretty smile, it makes me smile thinking about it",
+"your giggles are so adorable",
+"i will love you when you’re sad, i will love you when you’re happy, i will love you no matter what",
+"thank you for always having my back",
+"i’m so grateful that you always try to understand me",
+"you make me feel so seen and heard",
+"your heart is so kind",
+"i love how open minded you are",
+"i admire your selflessness",
+"thank you for motivating me to be better version of myself, i’m forever grateful",
+"you always make me laugh, you’re so funny (80%)",
+"i love how much we have in common",
+"i love how responsible you are",
+"i love how you listen",
+"you give such good advice",
+"thank you for all the effort you make for us",
+"i love how respectful you are",
+"i cant wait to see all of your projects",
+"i will try my best to make you a happy loved dudu",
+"thank you for taking care of me",
+"thank you for being vulnerable with me",
+"thank you for loving me when it’s hard ti love myself",
+"you complete me",
+"i love your input on anything and everything",
+"thank you for accepting me for who i am, im so grateful for you everyday",
+"i’ll always accept you",
+"i love thinking about you"
+];
+
+// ------------------- Load progress -------------------
+let revealedIndices = JSON.parse(localStorage.getItem('revealedIndices')) || [];
+
+const jar = document.getElementById('jar');
+const popup = document.getElementById('popup');
+const revealedList = document.getElementById('revealedList');
+const listTitle = document.getElementById('listTitle');
+const starryBg = document.getElementById('starry-bg');
+
+// ------------------- Create background stars -------------------
+function createBackgroundStars() {
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.opacity = Math.random()*0.7+0.3;
+        star.style.animationDuration = (Math.random()*3+2) + 's';
+        starryBg.appendChild(star);
+    }
+}
+
+// ------------------- Create stars in jar -------------------
+function createStars() {
+    jar.querySelectorAll('.star').forEach(s => s.remove());
+    messages.forEach((msg,index)=>{
+        if(!revealedIndices.includes(index)){
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.top = 30 + Math.random() * (jar.offsetHeight - 60) + 'px';
+            star.style.left = 10 + Math.random() * (jar.offsetWidth - 30) + 'px';
+            star.dataset.index = index;
+            
+            // random twinkle speed & intensity
+            const minOpacity = 0.3 + Math.random()*0.3;
+            const maxOpacity = 0.7 + Math.random()*0.3;
+            star.style.setProperty('--minOpacity', minOpacity);
+            star.style.setProperty('--maxOpacity', maxOpacity);
+            star.style.animationDuration = (4 + Math.random()*3)+'s, 15s';
+
+            star.addEventListener('click',(e)=>{
+                showPopup(index, star);
+            });
+
+            jar.appendChild(star);
+        }
+    });
+}
+
+// ------------------- Show popup until clicked -------------------
+function showPopup(index, star) {
+    popup.textContent = messages[index];
+    popup.style.display = 'block';
+    popup.onclick = () => {
+        popup.style.display = 'none';
+        collectStar(star, index);
+    }
+}
+
+// ------------------- Create sparkles -------------------
+function createSparkles(x,y,count=10) {
+    for(let i=0;i<count;i++){
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = x+'px';
+        sparkle.style.top = y+'px';
+        sparkle.style.setProperty('--dx',(Math.random()-0.5)*80+'px');
+        sparkle.style.setProperty('--dy',(Math.random()-0.5)*80+'px');
+        document.body.appendChild(sparkle);
+        sparkle.addEventListener('animationend',()=>sparkle.remove());
+    }
+}
+
+function createConfetti(x,y,count=10){
+    for(let i=0;i<count;i++){
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.background = `hsl(${Math.random()*360},70%,80%)`;
+        conf.style.left = x+'px';
+        conf.style.top = y+'px';
+        conf.style.setProperty('--dx',(Math.random()-0.5)*100+'px');
+        document.body.appendChild(conf);
+        conf.addEventListener('animationend',()=>conf.remove());
+    }
+}
+
+// ------------------- Animate star to list -------------------
+function collectStar(star,index){
+    const rect = star.getBoundingClientRect();
+    const listRect = revealedList.getBoundingClientRect();
+    const targetX = listRect.left + 20;
+    const targetY = listRect.top + 20 + revealedIndices.length*30;
+
+    const clone = star.cloneNode(true);
+    clone.style.position = 'fixed';
+    clone.style.top = rect.top+'px';
+    clone.style.left = rect.left+'px';
+    clone.style.transition = 'all 1s ease-in-out';
+    document.body.appendChild(clone);
+
+
+    
+    let start = null;
+    const duration = 250;
+    const startX = rect.left;
+    const startY = rect.top;
+    const ctrlX = startX + (targetX-startX)/2 + 50; // curve control
+    const ctrlY = startY - 100; // curve up
+
+    function animate(timestamp){
+        if(!start) start=timestamp;
+        let progress = (timestamp-start)/duration;
+        if(progress>1) progress=1;
+        // quadratic Bezier
+        const x = (1-progress)**2*startX + 2*(1-progress)*progress*ctrlX + progress**2*targetX;
+        const y = (1-progress)**2*startY + 2*(1-progress)*progress*ctrlY + progress**2*targetY;
+        clone.style.left = x+'px';
+        clone.style.top = y+'px';
+        clone.style.transform = `scale(${1-progress})`;
+        clone.style.opacity = `${1-progress}`;
+        createSparkles(x,y,1);
+        if(progress<1){
+            requestAnimationFrame(animate);
+        } else {
+            clone.remove();
+            revealedIndices.push(index);
+            localStorage.setItem('revealedIndices',JSON.stringify(revealedIndices));
+            updateRevealedList();
+            createStars();
+        }
+    }
+    requestAnimationFrame(animate);
+}
+
+// ------------------- Update revealed list -------------------
+function updateRevealedList(){
+    revealedList.innerHTML='';
+    revealedIndices.forEach(i=>{
+        const li = document.createElement('li');
+        li.textContent = messages[i];
+        revealedList.appendChild(li);
+    });
+    listTitle.textContent = `stars found ${revealedIndices.length}/${messages.length}`;
+}
+
+// ------------------- Reset -------------------
+document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(confirm('are you sure you want to reset the jar?')){
+        revealedIndices=[];
+        localStorage.removeItem('revealedIndices');
+        updateRevealedList();
+        createStars();
+    }
+});
+
+// ------------------- Init -------------------
+createBackgroundStars();
+createStars();
+updateRevealedList();
+  
+
+</script>
+</body>
+</html>
